@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.log
+
+# Environments & Secrets
+.venv/
+.env
+*.env
+
+# Database
+*.sqlite3
+*.psql
+
+# Django Media & Static
+media/
+staticfiles/
