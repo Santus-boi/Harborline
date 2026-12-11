@@ -1,8 +1,61 @@
-from django.shortcuts import render
-from .models import Asset
+
+from django.shortcuts import render, get_object_or_404
+from django.db.models import Q
+
+from .models import Asset, Category
+
 
 def home(request):
-    # Fetch featured properties from the database
-    featured_properties = Asset.objects.filter(is_featured=True).order_by('-created_at')[:3]
-    
-    return render(request, 'home.html', {'featured_properties': featured_properties})
+    categories = Category.objects.all().order_by("name")
+    featured_assets = (
+        Asset.objects
+        .filter(is_featured=True)
+        .exclude(status="SOLD")
+        .select_related("category")
+        .order_by("-created_at")[:6]
+    )
+
+    return render(
+        request,
+        "home.html",
+        {
+            "categories": categories,
+            "featured_assets": featured_assets,
+        },
+    )
+
+
+def category_list(request, slug):
+    category = get_object_or_404(Category, slug=slug)
+
+    assets = (
+        Asset.objects
+        .filter(category=category)
+        .exclude(status="SOLD")
+        .select_related("category")
+        .order_by("-created_at")
+    )
+
+    search_query = request.GET.get("q", "").strip()
+
+    if search_query:
+        assets = assets.filter(
+            Q(title__icontains=search_query)
+            | Q(description__icontains=search_query)
+            | Q(location_city__icontains=search_query)
+            | Q(location_country__icontains=search_query)
+            | Q(brand__icontains=search_query)
+            | Q(model_name__icontains=search_query)
+            | Q(company_name__icontains=search_query)
+            | Q(stock_symbol__icontains=search_query)
+        )
+
+    return render(
+        request,
+        "category.html",
+        {
+            "category": category,
+            "assets": assets,
+            "search_query": search_query,
+        },
+    )
