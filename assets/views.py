@@ -1,4 +1,3 @@
-
 from django.shortcuts import render, get_object_or_404
 from django.db.models import Q
 
@@ -7,6 +6,7 @@ from .models import Asset, Category
 
 def home(request):
     categories = Category.objects.all().order_by("name")
+
     featured_assets = (
         Asset.objects
         .filter(is_featured=True)
@@ -58,4 +58,17 @@ def category_list(request, slug):
             "assets": assets,
             "search_query": search_query,
         },
+    )
+
+
+def asset_detail(request, pk):
+    asset = get_object_or_404(
+        Asset.objects.select_related("category"),
+        pk=pk,
+    )
+
+    return render(
+        request,
+        "asset_detail.html",
+        {"asset": asset},
     )
