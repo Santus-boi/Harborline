@@ -168,6 +168,15 @@
             font-size: 18px;
         }
 
+        .listing-title {
+            color: #172033;
+            text-decoration: none;
+        }
+
+        .listing-title:hover {
+            color: var(--blue);
+        }
+
         .trust-section {
             background: var(--light);
         }
@@ -260,7 +269,6 @@
     </div>
 </nav>
 
-
 <!-- HERO -->
 <header class="hero">
     <div class="container">
@@ -303,7 +311,6 @@
 
     </div>
 </header>
-
 
 <!-- CATEGORIES -->
 <section class="section-space" id="categories">
@@ -369,7 +376,6 @@
     </div>
 </section>
 
-
 <!-- FEATURED LISTINGS -->
 <section class="section-space bg-light" id="featured">
     <div class="container">
@@ -393,17 +399,19 @@
 
                 <div class="card listing-card">
 
-                    {% if asset.main_image %}
-                        <img
-                            src="{{ asset.main_image.url }}"
-                            class="listing-image"
-                            alt="{{ asset.title }}"
-                        >
-                    {% else %}
-                        <div class="listing-image d-flex align-items-center justify-content-center">
-                            <i class="bi bi-image fs-1 text-secondary"></i>
-                        </div>
-                    {% endif %}
+                    <a href="{% url 'asset_detail' asset.pk %}">
+                        {% if asset.main_image %}
+                            <img
+                                src="{{ asset.main_image.url }}"
+                                class="listing-image"
+                                alt="{{ asset.title }}"
+                            >
+                        {% else %}
+                            <div class="listing-image d-flex align-items-center justify-content-center">
+                                <i class="bi bi-image fs-1 text-secondary"></i>
+                            </div>
+                        {% endif %}
+                    </a>
 
                     <div class="card-body p-4">
 
@@ -417,7 +425,14 @@
                             </span>
                         </div>
 
-                        <h5 class="fw-bold">{{ asset.title }}</h5>
+                        <h5 class="fw-bold">
+                            <a
+                                href="{% url 'asset_detail' asset.pk %}"
+                                class="listing-title"
+                            >
+                                {{ asset.title }}
+                            </a>
+                        </h5>
 
                         <p class="text-muted small">
                             <i class="bi bi-geo-alt"></i>
@@ -450,16 +465,19 @@
                             </span>
 
                             <a
-                                href="mailto:?subject=Enquiry about {{ asset.title|urlencode }}&body=I am interested in {{ asset.title|urlencode }}."
-                                class="btn btn-outline-primary btn-sm"
+                                href="{% url 'asset_detail' asset.pk %}"
+                                class="btn btn-primary btn-sm"
                             >
-                                Enquire
+                                View Details
+                                <i class="bi bi-arrow-right"></i>
                             </a>
 
                         </div>
 
-                        <a href="{% url 'category' asset.category.slug %}"
-                           class="small text-decoration-none d-inline-block mt-3">
+                        <a
+                            href="{% url 'category' asset.category.slug %}"
+                            class="small text-decoration-none d-inline-block mt-3"
+                        >
                             Browse this category
                             <i class="bi bi-arrow-right"></i>
                         </a>
@@ -494,7 +512,6 @@
         </div>
     </div>
 </section>
-
 
 <!-- TRUST SECTION -->
 <section class="section-space trust-section" id="about">
@@ -544,7 +561,6 @@
     </div>
 </section>
 
-
 <!-- CALL TO ACTION -->
 <section class="cta-section">
     <div class="container text-center">
@@ -562,7 +578,6 @@
 
     </div>
 </section>
-
 
 <!-- FOOTER -->
 <footer class="footer">
@@ -595,7 +610,6 @@
                 <h6 class="fw-bold mb-3">Information</h6>
                 <ul class="list-unstyled small">
                     <li class="mb-2"><a href="#about">About Harborline</a></li>
-                    <li class="mb-2"><a href="mailto:info@harborline.com">Contact</a></li>
                     <li class="mb-2"><a href="/admin/">Administration</a></li>
                 </ul>
             </div>
@@ -619,7 +633,6 @@
 
     </div>
 </footer>
-
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
