@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ asset.title }} | Harborline</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body { background: #f5f7fa; color: #172033; }
+        .navbar-brand { color: #14233b; font-weight: 800; letter-spacing: -1px; }
+        .page-wrap { max-width: 1100px; }
+        .panel { background: #fff; border: 1px solid #e8edf3; border-radius: 16px; }
+        .listing-image { width: 100%; max-height: 520px; object-fit: cover; border-radius: 14px; background: #e9edf2; }
+        .price { color: #1456c0; font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 800; }
+        .detail-label { color: #6b7280; font-size: .85rem; margin-bottom: 3px; }
+        .detail-value { font-weight: 650; overflow-wrap: anywhere; }
+        .footer { background: #14233b; color: #cbd5e1; }
+    </style>
+</head>
+<body>
+<nav class="navbar bg-white shadow-sm py-3">
+    <div class="container">
+        <a class="navbar-brand fs-4 text-decoration-none" href="/">
+            <i class="bi bi-globe2 text-primary"></i> Harborline
+        </a>
+        <a href="{% url 'category' asset.category.slug %}" class="btn btn-outline-primary btn-sm">
+            <i class="bi bi-arrow-left"></i> Back to {{ asset.category.get_name_display }}
+        </a>
+    </div>
+</nav>
+
+<main class="container page-wrap py-4 py-md-5">
+    <div class="mb-4">
+        <span class="badge bg-primary">{{ asset.category.get_name_display }}</span>
+        <span class="badge {% if asset.status == 'SOLD' %}bg-secondary{% elif asset.status == 'RENT' %}bg-info text-dark{% else %}bg-success{% endif %}">
+            {{ asset.get_status_display }}
+        </span>
+        <h1 class="fw-bold mt-3 mb-2">{{ asset.title }}</h1>
+        <p class="text-muted mb-0">
+            <i class="bi bi-geo-alt"></i>
+            {{ asset.location_city }}, {{ asset.location_country }}
+        </p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="panel p-2 p-md-3">
+                {% if asset.main_image %}
+                    <img src="{{ asset.main_image.url }}" class="listing-image" alt="{{ asset.title }}">
+                {% else %}
+                    <div class="listing-image d-flex align-items-center justify-content-center" style="min-height:300px;">
+                        <div class="text-center text-secondary">
+                            <i class="bi bi-image fs-1"></i>
+                            <p class="mb-0 mt-2">No image available</p>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+
+            <section class="panel p-4 mt-4">
+                <h4 class="fw-bold mb-3">Description</h4>
+                {% if asset.description %}
+                    <p class="mb-0" style="white-space: pre-line;">{{ asset.description }}</p>
+                {% else %}
+                    <p class="text-muted mb-0">No description has been provided for this listing.</p>
+                {% endif %}
+            </section>
+        </div>
+
+        <aside class="col-lg-5">
+            <div class="panel p-4">
+                <p class="detail-label mb-1">Asking price</p>
+                <div class="price mb-3">{{ asset.currency }} {{ asset.price|floatformat:2 }}</div>
+                <hr>
+                <h5 class="fw-bold mb-3">Listing information</h5>
+
+                <div class="row g-3">
+                    {% if asset.brand %}
+                    <div class="col-6">
+                        <div class="detail-label">Brand</div>
+                        <div class="detail-value">{{ asset.brand }}</div>
+                    </div>
+                    {% endif %}
+
+                    {% if asset.model_name %}
+                    <div class="col-6">
+                        <div class="detail-label">Model</div>
+                        <div class="detail-value">{{ asset.model_name }}</div>
+                    </div>
+                    {% endif %}
+
+                    {% if asset.year %}
+                    <div class="col-6">
+                        <div class="detail-label">Year</div>
+                        <div class="detail-value">{{ asset.year }}</div>
+                    </div>
+                    {% endif %}
+
+                    {% if asset.condition %}
+                    <div class="col-6">
+                        <div class="detail-label">Condition</div>
+                        <div class="detail-value">{{ asset.condition }}</div>
+                    </div>
+                    {% endif %}
+
+                    {% if asset.quantity %}
+                    <div class="col-6">
+                        <div class="detail-label">Quantity</div>
+                        <div class="detail-value">{{ asset.quantity }} {{ asset.quantity_unit }}</div>
+                    </div>
+                    {% endif %}
+
+                    {% if asset.bedrooms %}
+                    <div class="col-6">
+                        <div class="detail-label">Bedrooms</div>
+                        <div class="detail-value">{{ asset.bedrooms }}</div>
+                    </div>
+                    {% endif %}
+
+                    {% if asset.bathrooms %}
+                    <div class="col-6">
+                        <div class="detail-label">Bathrooms</div>
+                        <div class="detail-value">{{ asset.bathrooms }}</div>
+                    </div>
+                    {% endif %}
+
+                    {% if asset.square_feet %}
+                    <div class="col-6">
+                        <div class="detail-label">Area</div>
+                        <div class="detail-value">{{ asset.square_feet }} sq ft</div>
+                    </div>
+                    {% endif %}
+
+                    {% if asset.company_name %}
+                    <div class="col-12">
+                        <div class="detail-label">Company</div>
+                        <div class="detail-value">{{ asset.company_name }}</div>
+                    </div>
+                    {% endif %}
+
+                    {% if asset.stock_symbol %}
+                    <div class="col-6">
+                        <div class="detail-label">Ticker / Symbol</div>
+                        <div class="detail-value">{{ asset.stock_symbol }}</div>
+                    </div>
+                    {% endif %}
+
+                    {% if asset.stock_exchange %}
+                    <div class="col-6">
+                        <div class="detail-label">Exchange</div>
+                        <div class="detail-value">{{ asset.stock_exchange }}</div>
+                    </div>
+                    {% endif %}
+
+                    <div class="col-12">
+                        <div class="detail-label">Listed</div>
+                        <div class="detail-value">{{ asset.created_at|date:"M d, Y" }}</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert alert-info mt-3 mb-0">
+                <strong><i class="bi bi-info-circle"></i> Enquiries</strong>
+                <p class="small mb-0 mt-1">
+                    Seller contact details will be available through Harborline seller accounts.
+                    Verify the listing and all transaction details independently before making payment.
+                </p>
+            </div>
+        </aside>
+    </div>
+</main>
+
+<footer class="footer py-4 mt-5">
+    <div class="container text-center small">
+        &copy; 2026 Harborline. All rights reserved.
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
