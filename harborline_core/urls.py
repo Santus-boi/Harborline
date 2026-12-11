@@ -1,14 +1,25 @@
+
 from django.contrib import admin
 from django.urls import path
 from django.conf import settings
 from django.conf.urls.static import static
-from assets.views import home
+
+from assets.views import home, category_list
+
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
-    path('', home, name='home'),
+    path("admin/", admin.site.urls),
+    path("", home, name="home"),
+    path(
+        "category/<slug:slug>/",
+        category_list,
+        name="category",
+    ),
 ]
 
-# This allows Django to serve uploaded images during development
+
 if settings.DEBUG:
-    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+    urlpatterns += static(
+        settings.MEDIA_URL,
+        document_root=settings.MEDIA_ROOT,
+    )
