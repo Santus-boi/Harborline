@@ -22,6 +22,7 @@
         object-fit: cover;
         border-radius: 12px;
         background: #e9edf2;
+        cursor: zoom-in;
     }
 
     .gallery-thumbnails {
@@ -68,6 +69,81 @@
         color: #172033;
     }
 
+    /* FULL SCREEN IMAGE VIEWER */
+
+    .image-lightbox {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        background: rgba(0, 0, 0, .96);
+        align-items: center;
+        justify-content: center;
+        padding: 55px 65px;
+    }
+
+    .image-lightbox.active {
+        display: flex;
+    }
+
+    .lightbox-image {
+        max-width: 100%;
+        max-height: 100%;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        border-radius: 5px;
+    }
+
+    .lightbox-close,
+    .lightbox-prev,
+    .lightbox-next {
+        position: absolute;
+        border: 0;
+        color: white;
+        background: rgba(255,255,255,.15);
+        border-radius: 50%;
+        width: 48px;
+        height: 48px;
+        font-size: 25px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 2;
+    }
+
+    .lightbox-close {
+        top: 18px;
+        right: 20px;
+    }
+
+    .lightbox-prev {
+        left: 15px;
+    }
+
+    .lightbox-next {
+        right: 15px;
+    }
+
+    .lightbox-close:hover,
+    .lightbox-prev:hover,
+    .lightbox-next:hover {
+        background: #1456c0;
+    }
+
+    .lightbox-counter {
+        position: absolute;
+        bottom: 18px;
+        left: 50%;
+        transform: translateX(-50%);
+        color: white;
+        font-size: 14px;
+        background: rgba(255,255,255,.15);
+        padding: 6px 14px;
+        border-radius: 20px;
+    }
+
     @media (max-width: 576px) {
         .main-gallery-image {
             height: 260px;
@@ -80,6 +156,26 @@
 
         .gallery-thumbnail {
             height: 65px;
+        }
+
+        .image-lightbox {
+            padding: 50px 45px;
+        }
+
+        .lightbox-prev {
+            left: 5px;
+        }
+
+        .lightbox-next {
+            right: 5px;
+        }
+
+        .lightbox-close,
+        .lightbox-prev,
+        .lightbox-next {
+            width: 38px;
+            height: 38px;
+            font-size: 20px;
         }
     }
 </style>
@@ -130,6 +226,7 @@
         <div class="col-lg-7">
 
             <!-- IMAGE GALLERY -->
+
             <div class="panel p-2 p-md-3">
 
                 <div>
@@ -139,14 +236,18 @@
                             src="{{ asset.main_image.url }}"
                             class="main-gallery-image"
                             alt="{{ asset.title }}"
+                            onclick="openLightbox()"
                         >
+
                     {% elif asset.images.all %}
                         <img
                             id="mainGalleryImage"
                             src="{{ asset.images.all.0.image.url }}"
                             class="main-gallery-image"
                             alt="{{ asset.title }}"
+                            onclick="openLightbox()"
                         >
+
                     {% else %}
                         <div class="main-gallery-image d-flex align-items-center justify-content-center">
                             <div class="text-center text-secondary">
@@ -156,6 +257,8 @@
                         </div>
                     {% endif %}
                 </div>
+
+                <!-- THUMBNAILS -->
 
                 <div class="gallery-thumbnails">
 
@@ -182,6 +285,7 @@
             </div>
 
             <!-- DESCRIPTION -->
+
             <section class="panel p-4 mt-4">
 
                 <h4 class="fw-bold mb-3">Description</h4>
@@ -203,6 +307,7 @@
         <aside class="col-lg-5">
 
             <!-- PRICE AND DETAILS -->
+
             <div class="panel p-4">
 
                 <p class="detail-label mb-1">Asking price</p>
@@ -308,6 +413,7 @@
             </div>
 
             <!-- ENQUIRIES -->
+
             <div class="panel p-4 mt-3">
 
                 <h5 class="fw-bold mb-2">
@@ -327,12 +433,59 @@
 
     </div>
 
+    <!-- FULL SCREEN IMAGE VIEWER -->
+
+    <div class="image-lightbox" id="imageLightbox">
+
+        <button
+            class="lightbox-close"
+            onclick="closeLightbox()"
+            aria-label="Close image"
+            type="button">
+            &times;
+        </button>
+
+        <button
+            class="lightbox-prev"
+            onclick="previousImage()"
+            aria-label="Previous image"
+            type="button">
+            <i class="bi bi-chevron-left"></i>
+        </button>
+
+        <img
+            id="lightboxImage"
+            class="lightbox-image"
+            src=""
+            alt="{{ asset.title }}"
+        >
+
+        <button
+            class="lightbox-next"
+            onclick="nextImage()"
+            aria-label="Next image"
+            type="button">
+            <i class="bi bi-chevron-right"></i>
+        </button>
+
+        <div class="lightbox-counter" id="lightboxCounter"></div>
+
+    </div>
+
 </main>
 
 {% endblock %}
 
 {% block extra_js %}
 <script>
+    let currentImageIndex = 0;
+
+    function getGalleryImages() {
+        return Array.from(
+            document.querySelectorAll(".gallery-thumbnail")
+        );
+    }
+
     function changeGalleryImage(thumbnail) {
         const mainImage = document.getElementById("mainGalleryImage");
 
@@ -347,5 +500,98 @@
 
         thumbnail.classList.add("active");
     }
+
+    function openLightbox() {
+        const images = getGalleryImages();
+
+        if (!images.length) return;
+
+        const mainImage = document.getElementById("mainGalleryImage");
+
+        currentImageIndex = images.findIndex(
+            image => image.src === mainImage.src
+        );
+
+        if (currentImageIndex < 0) {
+            currentImageIndex = 0;
+        }
+
+        showLightboxImage();
+
+        document.getElementById("imageLightbox").classList.add("active");
+
+        document.body.style.overflow = "hidden";
+    }
+
+    function showLightboxImage() {
+        const images = getGalleryImages();
+
+        if (!images.length) return;
+
+        document.getElementById("lightboxImage").src =
+            images[currentImageIndex].src;
+
+        document.getElementById("lightboxCounter").textContent =
+            (currentImageIndex + 1) + " / " + images.length;
+    }
+
+    function nextImage() {
+        const images = getGalleryImages();
+
+        if (!images.length) return;
+
+        currentImageIndex =
+            (currentImageIndex + 1) % images.length;
+
+        showLightboxImage();
+    }
+
+    function previousImage() {
+        const images = getGalleryImages();
+
+        if (!images.length) return;
+
+        currentImageIndex =
+            (currentImageIndex - 1 + images.length) % images.length;
+
+        showLightboxImage();
+    }
+
+    function closeLightbox() {
+        document.getElementById("imageLightbox").classList.remove("active");
+
+        document.body.style.overflow = "";
+    }
+
+    // KEYBOARD NAVIGATION
+
+    document.addEventListener("keydown", function(event) {
+        const viewer = document.getElementById("imageLightbox");
+
+        if (!viewer || !viewer.classList.contains("active")) return;
+
+        if (event.key === "Escape") {
+            closeLightbox();
+        }
+
+        if (event.key === "ArrowRight") {
+            nextImage();
+        }
+
+        if (event.key === "ArrowLeft") {
+            previousImage();
+        }
+    });
+
+    // CLOSE WHEN CLICKING THE DARK BACKGROUND
+
+    document.getElementById("imageLightbox").addEventListener(
+        "click",
+        function(event) {
+            if (event.target === this) {
+                closeLightbox();
+            }
+        }
+    );
 </script>
 {% endblock %}
