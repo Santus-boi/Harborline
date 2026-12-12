@@ -1,0 +1,300 @@
+
+{% extends "accounts/base.html" %}
+
+{% block title %}Buyer Dashboard | Harborline{% endblock %}
+
+{% block sidebar_links %}
+<a href="#overview" class="sidebar-link active">
+    <i class="bi bi-grid"></i>
+    Overview
+</a>
+
+<a href="#quick-actions" class="sidebar-link">
+    <i class="bi bi-lightning"></i>
+    Quick Actions
+</a>
+
+<a href="#account-info" class="sidebar-link">
+    <i class="bi bi-person"></i>
+    Account Information
+</a>
+{% endblock %}
+
+{% block extra_css %}
+.dashboard-welcome {
+    background: linear-gradient(120deg, #102a43, #243f5d);
+    color: #fff;
+    padding: 32px;
+    border-radius: 14px;
+    margin-bottom: 28px;
+}
+
+.dashboard-welcome h1 {
+    font-size: 27px;
+    font-weight: 750;
+    margin-bottom: 8px;
+}
+
+.dashboard-welcome p {
+    color: #d9e2ec;
+    margin-bottom: 0;
+}
+
+.dashboard-label {
+    color: #627d98;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .7px;
+    margin-bottom: 14px;
+}
+
+.dashboard-card {
+    background: #fff;
+    border: 1px solid #e5eaf0;
+    border-radius: 12px;
+    padding: 23px;
+    height: 100%;
+}
+
+.dashboard-card h5 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #102a43;
+}
+
+.dashboard-card p {
+    font-size: 13px;
+    color: #718096;
+    margin-bottom: 18px;
+}
+
+.dashboard-icon {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: #edf2f7;
+    color: #102a43;
+    font-size: 21px;
+    margin-bottom: 18px;
+}
+
+.dashboard-button {
+    display: inline-block;
+    background: #102a43;
+    color: #fff;
+    padding: 11px 18px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.dashboard-button:hover {
+    background: #243f5d;
+    color: #fff;
+}
+
+.dashboard-info {
+    background: #fff;
+    border: 1px solid #e5eaf0;
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 13px 0;
+    border-bottom: 1px solid #edf2f7;
+    font-size: 14px;
+}
+
+.info-row:last-child {
+    border-bottom: 0;
+}
+
+.info-label {
+    color: #718096;
+}
+
+.info-value {
+    color: #102a43;
+    font-weight: 600;
+    text-align: right;
+}
+
+@media (max-width: 576px) {
+    .dashboard-welcome {
+        padding: 24px 20px;
+    }
+
+    .dashboard-welcome h1 {
+        font-size: 22px;
+    }
+
+    .info-row {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .info-value {
+        text-align: left;
+    }
+}
+{% endblock %}
+
+{% block content %}
+
+<section id="overview">
+
+    <div class="dashboard-welcome">
+        <div class="mb-2">
+            <span class="badge bg-warning text-dark">
+                Buyer Account
+            </span>
+        </div>
+
+        <h1>Welcome back, {{ display_name }}!</h1>
+
+        <p>
+            Manage your Harborline buyer account and discover
+            assets available across our marketplace.
+        </p>
+    </div>
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+        <div>
+            <h4 class="fw-bold mb-1">Your Dashboard</h4>
+            <p class="text-muted small mb-0">
+                Your marketplace activity starts here.
+            </p>
+        </div>
+
+        <a href="{% url 'home' %}" class="dashboard-button">
+            <i class="bi bi-shop me-1"></i>
+            Explore Marketplace
+        </a>
+    </div>
+
+</section>
+
+<section id="quick-actions" class="mb-4">
+
+    <div class="dashboard-label">Quick Actions</div>
+
+    <div class="row g-3">
+
+        <div class="col-md-6 col-xl-4">
+            <div class="dashboard-card">
+                <div class="dashboard-icon">
+                    <i class="bi bi-search"></i>
+                </div>
+
+                <h5>Browse Listings</h5>
+
+                <p>
+                    Discover properties, vehicles, electronics,
+                    inventory and other available assets.
+                </p>
+
+                <a href="{% url 'home' %}" class="dashboard-button">
+                    Browse Now
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4">
+            <div class="dashboard-card">
+                <div class="dashboard-icon">
+                    <i class="bi bi-heart"></i>
+                </div>
+
+                <h5>Saved Listings</h5>
+
+                <p>
+                    Your personal collection of listings you want
+                    to revisit will appear here.
+                </p>
+
+                <span class="badge bg-light text-secondary">
+                    Coming soon
+                </span>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-4">
+            <div class="dashboard-card">
+                <div class="dashboard-icon">
+                    <i class="bi bi-chat-dots"></i>
+                </div>
+
+                <h5>My Enquiries</h5>
+
+                <p>
+                    Keep track of enquiries and conversations
+                    with listing sellers.
+                </p>
+
+                <span class="badge bg-light text-secondary">
+                    Coming soon
+                </span>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="account-info" class="mb-4">
+
+    <div class="dashboard-label">Account Information</div>
+
+    <div class="dashboard-info">
+
+        <h5 class="fw-bold mb-3">Your Profile</h5>
+
+        <div class="info-row">
+            <span class="info-label">Full Name</span>
+            <span class="info-value">
+                {{ display_name }}
+            </span>
+        </div>
+
+        <div class="info-row">
+            <span class="info-label">Username</span>
+            <span class="info-value">
+                {{ request.user.username }}
+            </span>
+        </div>
+
+        <div class="info-row">
+            <span class="info-label">Email Address</span>
+            <span class="info-value">
+                {{ request.user.email|default:"Not provided" }}
+            </span>
+        </div>
+
+        <div class="info-row">
+            <span class="info-label">Account Type</span>
+            <span class="info-value">
+                {{ profile.get_account_type_display }}
+            </span>
+        </div>
+
+        <div class="info-row">
+            <span class="info-label">Member Since</span>
+            <span class="info-value">
+                {{ profile.created_at|date:"F d, Y" }}
+            </span>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
