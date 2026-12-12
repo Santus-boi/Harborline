@@ -1,74 +1,91 @@
- 
-{% extends "base.html" %}
 
-{% block title %}Login | Harborline{% endblock %}
+{% extends "accounts/base_auth.html" %}
+
+{% block title %}Sign In | Harborline{% endblock %}
 
 {% block content %}
-<div class="container py-5" style="max-width:500px;">
-    <div class="bg-white rounded-4 shadow-sm p-4 p-md-5">
+
+<div class="container">
+    <div class="auth-card mx-auto p-4 p-md-5" style="max-width: 500px;">
 
         <div class="text-center mb-4">
             <h2 class="fw-bold">Welcome Back</h2>
             <p class="text-muted">
-                Log in to your Harborline account.
+                Sign in to continue to your Harborline account.
             </p>
         </div>
 
         {% if messages %}
             {% for message in messages %}
-                <div class="alert alert-info">{{ message }}</div>
+                <div class="alert alert-info">
+                    {{ message }}
+                </div>
             {% endfor %}
+        {% endif %}
+
+        {% if form.non_field_errors %}
+            <div class="alert alert-danger">
+                Invalid login details, unverified account, or incorrect account type.
+            </div>
         {% endif %}
 
         <form method="POST">
             {% csrf_token %}
 
-            {% if form.non_field_errors %}
-                <div class="alert alert-danger">
-                    Invalid login details or unverified account.
-                </div>
-            {% endif %}
-
             <div class="mb-3">
-                <label class="form-label">Account type</label>
+                <label class="form-label fw-semibold">Account type</label>
                 {{ form.account_type }}
+                {{ form.account_type.errors }}
             </div>
 
             <div class="mb-3">
-                <label class="form-label">Username</label>
+                <label class="form-label fw-semibold">Username</label>
                 <input
                     type="text"
                     name="username"
                     class="form-control"
-                    required
+                    placeholder="Enter your username"
+                    value="{{ form.username.value|default:'' }}"
                     autocomplete="username"
+                    required
                 >
+                {{ form.username.errors }}
             </div>
 
             <div class="mb-3">
-                <label class="form-label">Password</label>
+                <label class="form-label fw-semibold">Password</label>
                 <input
                     type="password"
                     name="password"
                     class="form-control"
-                    required
+                    placeholder="Enter your password"
                     autocomplete="current-password"
+                    required
                 >
+                {{ form.password.errors }}
             </div>
 
-            <button class="btn btn-dark w-100 py-3" type="submit">
-                Log In
+            <div class="text-end mb-4">
+                <a href="{% url 'password_reset' %}" class="small text-decoration-none">
+                    Forgot password?
+                </a>
+            </div>
+
+            <button type="submit" class="btn btn-account w-100 py-3">
+                Sign In
             </button>
         </form>
 
         <div class="text-center mt-4">
-            <p>
-                New to Harborline?
-                <a href="{% url 'register' %}">Create an account</a>
+            <p class="mb-0">
+                Don't have an account?
+                <a href="{% url 'register' %}" class="fw-semibold text-decoration-none">
+                    Create Account
+                </a>
             </p>
-            <a href="{% url 'password_reset' %}">Forgot password?</a>
         </div>
 
     </div>
 </div>
+
 {% endblock %}
