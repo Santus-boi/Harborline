@@ -1,16 +1,17 @@
- 
-{% extends "base.html" %}
+
+{% extends "accounts/base_auth.html" %}
 
 {% block title %}Create Account | Harborline{% endblock %}
 
 {% block content %}
-<div class="container py-4" style="max-width:650px;">
-    <div class="bg-white rounded-4 shadow-sm p-4 p-md-5">
+
+<div class="container">
+    <div class="auth-card mx-auto p-4 p-md-5">
 
         <div class="text-center mb-4">
-            <h2 class="fw-bold">Join Harborline</h2>
+            <h2 class="fw-bold">Create Your Account</h2>
             <p class="text-muted">
-                Create your account to access the global marketplace.
+                Join Harborline and access the global marketplace.
             </p>
         </div>
 
@@ -22,75 +23,93 @@
             {% endfor %}
         {% endif %}
 
+        {% if form.non_field_errors %}
+            <div class="alert alert-danger">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
         <form method="POST">
             {% csrf_token %}
 
-            {% if form.non_field_errors %}
-                <div class="alert alert-danger">
-                    {{ form.non_field_errors }}
-                </div>
-            {% endif %}
-
-            <div class="mb-3">
-                <label class="form-label">Account type</label>
+            <div class="mb-4">
+                <label class="form-label fw-semibold">Choose Account Type</label>
                 {{ form.account_type }}
                 {{ form.account_type.errors }}
+                <div class="form-text">
+                    Select whether you are joining as a buyer or seller.
+                </div>
             </div>
 
             <div class="row">
                 <div class="col-md-6 mb-3">
-                    <label class="form-label">First name</label>
+                    <label class="form-label fw-semibold">First Name</label>
                     {{ form.first_name }}
                     {{ form.first_name.errors }}
                 </div>
 
                 <div class="col-md-6 mb-3">
-                    <label class="form-label">Last name</label>
+                    <label class="form-label fw-semibold">Last Name</label>
                     {{ form.last_name }}
                     {{ form.last_name.errors }}
                 </div>
             </div>
 
             <div class="mb-3">
-                <label class="form-label">Username</label>
+                <label class="form-label fw-semibold">Username</label>
                 {{ form.username }}
                 {{ form.username.errors }}
             </div>
 
             <div class="mb-3">
-                <label class="form-label">Email address</label>
+                <label class="form-label fw-semibold">Email Address</label>
                 {{ form.email }}
                 {{ form.email.errors }}
             </div>
 
             <div class="mb-3">
-                <label class="form-label">Phone number</label>
+                <label class="form-label fw-semibold">Phone Number</label>
                 {{ form.phone }}
                 {{ form.phone.errors }}
             </div>
 
             <div class="mb-3">
-                <label class="form-label">Password</label>
+                <label class="form-label fw-semibold">Password</label>
                 {{ form.password1 }}
                 {{ form.password1.errors }}
             </div>
 
             <div class="mb-4">
-                <label class="form-label">Confirm password</label>
+                <label class="form-label fw-semibold">Confirm Password</label>
                 {{ form.password2 }}
                 {{ form.password2.errors }}
             </div>
 
-            <button class="btn btn-dark w-100 py-3" type="submit">
+            <div class="form-check mb-4">
+                <input
+                    class="form-check-input"
+                    type="checkbox"
+                    id="terms"
+                    required
+                >
+                <label class="form-check-label small" for="terms">
+                    I agree to Harborline's terms and privacy policy.
+                </label>
+            </div>
+
+            <button type="submit" class="btn btn-account w-100 py-3">
                 Create Account
             </button>
         </form>
 
-        <p class="text-center mt-4 mb-0">
-            Already registered?
-            <a href="{% url 'login' %}">Log in</a>
-        </p>
+        <div class="text-center mt-4">
+            Already have an account?
+            <a href="{% url 'login' %}" class="fw-semibold text-decoration-none">
+                Sign In
+            </a>
+        </div>
 
     </div>
 </div>
+
 {% endblock %}
