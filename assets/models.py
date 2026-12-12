@@ -60,16 +60,13 @@ class Asset(models.Model):
         default="SALE",
     )
 
-    # Common location fields
     location_city = models.CharField(max_length=100)
     location_country = models.CharField(max_length=100)
 
-    # Property-specific details
     bedrooms = models.PositiveIntegerField(null=True, blank=True)
     bathrooms = models.PositiveIntegerField(null=True, blank=True)
     square_feet = models.PositiveIntegerField(null=True, blank=True)
 
-    # Vehicle, appliance and inventory details
     brand = models.CharField(max_length=100, blank=True)
     model_name = models.CharField(max_length=100, blank=True)
     year = models.PositiveIntegerField(null=True, blank=True)
@@ -77,19 +74,38 @@ class Asset(models.Model):
     quantity = models.PositiveIntegerField(null=True, blank=True)
     quantity_unit = models.CharField(max_length=30, blank=True)
 
-    # Company-share reference details
     company_name = models.CharField(max_length=150, blank=True)
     stock_symbol = models.CharField(max_length=20, blank=True)
     stock_exchange = models.CharField(max_length=100, blank=True)
 
-    # Image and metadata
     main_image = models.ImageField(
         upload_to="assets/",
         blank=True,
         null=True,
     )
+
     is_featured = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
         return f"{self.title} ({self.get_status_display()})"
+
+
+class AssetImage(models.Model):
+    asset = models.ForeignKey(
+        Asset,
+        on_delete=models.CASCADE,
+        related_name="images",
+    )
+    image = models.ImageField(upload_to="assets/gallery/")
+    alt_text = models.CharField(max_length=200, blank=True)
+    sort_order = models.PositiveIntegerField(default=0)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["sort_order", "created_at"]
+        verbose_name = "Additional listing image"
+        verbose_name_plural = "Additional listing images"
+
+    def __str__(self):
+        return f"Image for {self.asset.title}"
