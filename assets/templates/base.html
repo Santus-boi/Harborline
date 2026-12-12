@@ -5,16 +5,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Harborline — a global marketplace for property, vehicles, equipment and business assets.">
+
+    <meta name="description" content="Harborline — a global marketplace for property, vehicles, electronics, equipment and business assets.">
+
     <title>{% block title %}Harborline | Global Marketplace{% endblock %}</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 
     <style>
         :root {
@@ -26,9 +29,16 @@
             --muted: #718096;
             --border: #e5eaf1;
             --white: #ffffff;
+            --sidebar-width: 255px;
         }
 
-        * { box-sizing: border-box; }
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
 
         body {
             margin: 0;
@@ -37,41 +47,54 @@
             color: var(--text);
         }
 
-        a { text-decoration: none; color: inherit; }
+        body.sidebar-open {
+            overflow: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* SIDEBAR */
 
         .sidebar {
             position: fixed;
             inset: 0 auto 0 0;
-            width: 255px;
+            width: var(--sidebar-width);
             background: var(--navy);
             color: white;
-            padding: 27px 18px;
+            padding: 25px 17px;
             display: flex;
             flex-direction: column;
-            z-index: 1000;
+            z-index: 1100;
             overflow-y: auto;
             transition: transform .3s ease;
         }
 
         .brand {
+            display: block;
             font-size: 25px;
             font-weight: 800;
             letter-spacing: -1px;
-            padding: 0 12px 32px;
+            padding: 5px 12px 30px;
+            color: white;
         }
 
-        .brand span { color: var(--gold); }
+        .brand span {
+            color: var(--gold);
+        }
 
         .nav-label {
             color: #8795ad;
             font-size: 10px;
             font-weight: 700;
             letter-spacing: 1.5px;
-            padding: 12px;
+            padding: 13px 12px 9px;
             text-transform: uppercase;
         }
 
-        .nav-link {
+        .sidebar .nav-link {
             display: flex;
             align-items: center;
             gap: 12px;
@@ -80,20 +103,29 @@
             color: #c4cede;
             font-size: 13px;
             font-weight: 500;
-            margin-bottom: 5px;
-            transition: .2s;
+            margin-bottom: 4px;
+            transition: .2s ease;
         }
 
-        .nav-link:hover,
-        .nav-link.active {
+        .sidebar .nav-link:hover,
+        .sidebar .nav-link.active {
             background: var(--navy-light);
             color: white;
         }
 
+        .sidebar .nav-link.active {
+            border-left: 3px solid var(--gold);
+        }
+
         .nav-icon {
-            width: 20px;
+            width: 21px;
             text-align: center;
-            font-size: 16px;
+            font-size: 17px;
+        }
+
+        .sidebar-divider {
+            border-top: 1px solid rgba(255,255,255,.1);
+            margin: 15px 5px;
         }
 
         .sidebar-bottom {
@@ -117,20 +149,58 @@
             margin-bottom: 5px;
         }
 
+        .sidebar-auth {
+            margin-top: 14px;
+        }
+
+        .sidebar-auth .nav-link {
+            margin-bottom: 6px;
+        }
+
+        .sidebar-get-started {
+            display: block;
+            text-align: center;
+            background: var(--gold);
+            color: var(--navy);
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 800;
+            margin-top: 8px;
+        }
+
+        .sidebar-get-started:hover {
+            background: #e5bb69;
+            color: var(--navy);
+        }
+
+        .sidebar-logout {
+            width: 100%;
+            border: 0;
+            background: transparent;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        /* MAIN LAYOUT */
+
         .main-layout {
-            margin-left: 255px;
+            margin-left: var(--sidebar-width);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
         }
 
+        /* TOP NAVIGATION */
+
         .topbar {
-            height: 75px;
+            min-height: 75px;
             background: white;
             border-bottom: 1px solid var(--border);
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 15px;
             padding: 0 35px;
             position: sticky;
             top: 0;
@@ -148,13 +218,61 @@
             margin-top: 4px;
         }
 
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
         .topbar-action {
             background: var(--navy);
             color: white;
-            padding: 11px 18px;
+            padding: 11px 17px;
             border-radius: 7px;
             font-size: 12px;
             font-weight: 600;
+        }
+
+        .topbar-action:hover {
+            background: var(--navy-light);
+            color: white;
+        }
+
+        .topbar-login {
+            border: 1px solid var(--border);
+            background: white;
+            color: var(--navy);
+            padding: 10px 15px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .topbar-login:hover {
+            background: var(--background);
+        }
+
+        .topbar-register {
+            background: var(--gold);
+            color: var(--navy);
+            padding: 11px 16px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .topbar-register:hover {
+            background: #e5bb69;
+            color: var(--navy);
+        }
+
+        .topbar-logout {
+            border: 0;
+            background: transparent;
+            color: var(--navy);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 9px;
         }
 
         .menu-toggle {
@@ -166,11 +284,15 @@
             color: var(--navy);
         }
 
+        /* PAGE CONTENT */
+
         .page-content {
             flex: 1;
             width: 100%;
             padding: 30px 35px;
         }
+
+        /* FOOTER */
 
         .site-footer {
             background: white;
@@ -184,7 +306,9 @@
             font-size: 11px;
         }
 
-        .site-footer strong { color: var(--navy); }
+        .site-footer strong {
+            color: var(--navy);
+        }
 
         .footer-links {
             display: flex;
@@ -192,144 +316,547 @@
             flex-wrap: wrap;
         }
 
-        .footer-links a:hover { color: var(--gold); }
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        /* MOBILE SIDEBAR OVERLAY */
 
         .sidebar-overlay {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(0,0,0,.45);
-            z-index: 900;
+            background: rgba(0,0,0,.55);
+            z-index: 1050;
         }
 
+        /* MOBILE BOTTOM NAVIGATION */
+
+        .mobile-bottom-nav {
+            display: none;
+        }
+
+        /* RESPONSIVE */
+
         @media (max-width: 850px) {
+
             .sidebar {
                 transform: translateX(-100%);
             }
 
-            .sidebar.open { transform: translateX(0); }
+            .sidebar.open {
+                transform: translateX(0);
+            }
 
-            .sidebar-overlay.show { display: block; }
+            .sidebar-overlay.show {
+                display: block;
+            }
 
-            .main-layout { margin-left: 0; }
+            .main-layout {
+                margin-left: 0;
+            }
 
-            .menu-toggle { display: block; }
+            .menu-toggle {
+                display: block;
+            }
 
-            .topbar { padding: 0 18px; height: 65px; }
+            .topbar {
+                min-height: 65px;
+                padding: 0 18px;
+            }
 
-            .page-content { padding: 22px 17px; }
+            .page-content {
+                padding: 22px 17px;
+                padding-bottom: 100px;
+            }
 
-            .site-footer { padding: 20px 17px; }
+            .site-footer {
+                padding: 20px 17px 95px;
+            }
+
+            .mobile-bottom-nav {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                align-items: center;
+                min-height: 68px;
+                padding: 7px 5px calc(7px + env(safe-area-inset-bottom));
+                background: #ffffff;
+                border-top: 1px solid var(--border);
+                box-shadow: 0 -5px 20px rgba(16,29,53,.07);
+                z-index: 1000;
+            }
+
+            .mobile-nav-item {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 4px;
+                color: #7b8798;
+                font-size: 10px;
+                font-weight: 600;
+                min-height: 52px;
+                transition: .2s ease;
+            }
+
+            .mobile-nav-item i {
+                font-size: 20px;
+                line-height: 1;
+            }
+
+            .mobile-nav-item.active,
+            .mobile-nav-item:hover {
+                color: var(--navy);
+            }
+
+            .mobile-nav-item.active i {
+                color: #bd8d2e;
+            }
         }
 
         @media (max-width: 480px) {
-            .topbar-tagline { display: none; }
-            .topbar-action { padding: 9px 12px; font-size: 10px; }
+
+            .topbar-tagline {
+                display: none;
+            }
+
+            .topbar-actions {
+                gap: 5px;
+            }
+
+            .topbar-action {
+                padding: 9px 10px;
+                font-size: 10px;
+            }
+
+            .topbar-login,
+            .topbar-register {
+                padding: 9px 10px;
+                font-size: 10px;
+            }
+
+            .topbar-logout {
+                font-size: 10px;
+            }
+
+            .site-footer {
+                flex-direction: column;
+            }
         }
+
+        {% block extra_css %}{% endblock %}
     </style>
 
-    {% block extra_css %}{% endblock %}
 </head>
 
 <body>
 
+    <!-- DESKTOP AND MOBILE SIDEBAR -->
+
     <aside class="sidebar" id="sidebar">
+
         <a href="{% url 'home' %}" class="brand">
             HARBOR<span>LINE</span>
         </a>
 
         <div class="nav-label">Marketplace</div>
 
-        <a href="{% url 'home' %}" class="nav-link">
-            <span class="nav-icon">⌂</span> Overview
+        <a href="{% url 'home' %}"
+           class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+            <span class="nav-icon"><i class="bi bi-house-door"></i></span>
+            Home
+        </a>
+
+        <a href="{% url 'home' %}#categories" class="nav-link">
+            <span class="nav-icon"><i class="bi bi-grid"></i></span>
+            All Categories
         </a>
 
         <a href="{% url 'category' 'real-estate' %}" class="nav-link">
-            <span class="nav-icon">⌂</span> Real Estate
+            <span class="nav-icon"><i class="bi bi-buildings"></i></span>
+            Real Estate
         </a>
 
         <a href="{% url 'category' 'truck' %}" class="nav-link">
-            <span class="nav-icon">🚚</span> Trucks
+            <span class="nav-icon"><i class="bi bi-truck"></i></span>
+            Trucks
         </a>
 
         <a href="{% url 'category' 'car' %}" class="nav-link">
-            <span class="nav-icon">🚘</span> Cars
+            <span class="nav-icon"><i class="bi bi-car-front"></i></span>
+            Cars
         </a>
 
         <a href="{% url 'category' 'appliance' %}" class="nav-link">
-            <span class="nav-icon">▣</span> Appliances
+            <span class="nav-icon"><i class="bi bi-house-gear"></i></span>
+            Appliances
         </a>
 
         <a href="{% url 'category' 'electronics' %}" class="nav-link">
-            <span class="nav-icon">▤</span> Electronics
+            <span class="nav-icon"><i class="bi bi-laptop"></i></span>
+            Electronics
         </a>
 
         <a href="{% url 'category' 'company-shares' %}" class="nav-link">
-            <span class="nav-icon">↗</span> Company Shares
+            <span class="nav-icon"><i class="bi bi-graph-up-arrow"></i></span>
+            Company Shares
         </a>
 
         <a href="{% url 'category' 'business-inventory' %}" class="nav-link">
-            <span class="nav-icon">▦</span> Business Inventory
+            <span class="nav-icon"><i class="bi bi-box-seam"></i></span>
+            Business Inventory
         </a>
 
         <a href="{% url 'category' 'other-assets' %}" class="nav-link">
-            <span class="nav-icon">◆</span> Other Assets
+            <span class="nav-icon"><i class="bi bi-grid-3x3-gap"></i></span>
+            Other Assets
         </a>
 
+        <div class="sidebar-divider"></div>
+
+        <div class="nav-label">Discover</div>
+
+        <a href="{% url 'home' %}#featured" class="nav-link">
+            <span class="nav-icon"><i class="bi bi-stars"></i></span>
+            Featured Listings
+        </a>
+
+        <a href="{% url 'home' %}#about" class="nav-link">
+            <span class="nav-icon"><i class="bi bi-info-circle"></i></span>
+            About Harborline
+        </a>
+
+        <div class="sidebar-divider"></div>
+
+        <div class="nav-label">Your Account</div>
+
+        {% if user.is_authenticated %}
+
+            {% if user.account_profile.account_type == "BUYER" %}
+
+                <a href="{% url 'buyer_dashboard' %}" class="nav-link">
+                    <span class="nav-icon"><i class="bi bi-person-circle"></i></span>
+                    My Account
+                </a>
+
+            {% else %}
+
+                <a href="{% url 'home' %}" class="nav-link">
+                    <span class="nav-icon"><i class="bi bi-person-circle"></i></span>
+                    My Account
+                </a>
+
+            {% endif %}
+
+            <form method="POST" action="{% url 'logout' %}" class="sidebar-auth">
+                {% csrf_token %}
+
+                <button type="submit" class="nav-link sidebar-logout">
+                    <span class="nav-icon"><i class="bi bi-box-arrow-right"></i></span>
+                    Logout
+                </button>
+            </form>
+
+        {% else %}
+
+            <a href="{% url 'login' %}" class="nav-link">
+                <span class="nav-icon"><i class="bi bi-box-arrow-in-right"></i></span>
+                Login
+            </a>
+
+            <a href="{% url 'register' %}" class="sidebar-get-started">
+                Get Started
+                <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+
+        {% endif %}
+
         <div class="sidebar-bottom">
+
             <div class="sidebar-note">
                 <strong>Harborline Global</strong>
-                Discover opportunities. Connect with sellers. Trade with confidence.
+                Discover opportunities. Connect with sellers. Explore assets across markets.
             </div>
+
         </div>
+
     </aside>
 
-    <div class="sidebar-overlay" id="sidebarOverlay"
-         onclick="toggleSidebar()"></div>
+    <!-- SIDEBAR OVERLAY -->
+
+    <div class="sidebar-overlay"
+         id="sidebarOverlay"
+         onclick="toggleSidebar()">
+    </div>
+
+    <!-- MAIN PAGE -->
 
     <div class="main-layout">
 
+        <!-- TOP BAR -->
+
         <header class="topbar">
+
             <div style="display:flex;align-items:center;gap:14px;">
-                <button class="menu-toggle" onclick="toggleSidebar()"
-                        aria-label="Toggle navigation">☰</button>
+
+                <button class="menu-toggle"
+                        type="button"
+                        onclick="toggleSidebar()"
+                        aria-label="Toggle navigation"
+                        aria-expanded="false"
+                        id="menuToggle">
+                    <i class="bi bi-list"></i>
+                </button>
+
                 <div>
-                    <div class="topbar-title">Global Marketplace</div>
-                    <div class="topbar-tagline">Explore assets across markets</div>
+                    <div class="topbar-title">
+                        Global Marketplace
+                    </div>
+
+                    <div class="topbar-tagline">
+                        Explore assets across markets
+                    </div>
                 </div>
+
             </div>
 
-            <a href="{% url 'home' %}#categories" class="topbar-action">
-                Explore Listings
-            </a>
+            <div class="topbar-actions">
+
+                <a href="{% url 'home' %}#categories"
+                   class="topbar-action">
+                    <i class="bi bi-search me-1"></i>
+                    Explore
+                </a>
+
+                {% if user.is_authenticated %}
+
+                    <form method="POST"
+                          action="{% url 'logout' %}"
+                          class="m-0">
+
+                        {% csrf_token %}
+
+                        <button type="submit" class="topbar-logout">
+                            <i class="bi bi-box-arrow-right me-1"></i>
+                            Logout
+                        </button>
+
+                    </form>
+
+                {% else %}
+
+                    <a href="{% url 'login' %}" class="topbar-login">
+                        Login
+                    </a>
+
+                    <a href="{% url 'register' %}" class="topbar-register">
+                        Get Started
+                    </a>
+
+                {% endif %}
+
+            </div>
+
         </header>
 
+        <!-- PAGE CONTENT -->
+
         <main class="page-content">
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show"
+                         role="alert">
+
+                        {{ message }}
+
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="alert"
+                                aria-label="Close">
+                        </button>
+
+                    </div>
+                {% endfor %}
+            {% endif %}
+
             {% block content %}{% endblock %}
+
         </main>
 
+        <!-- FOOTER -->
+
         <footer class="site-footer">
+
             <div>
-                <strong>HARBORLINE</strong> © {% now "Y" %}. All rights reserved.
+                <strong>HARBORLINE</strong>
+                © {% now "Y" %}. All rights reserved.
             </div>
 
             <div class="footer-links">
+
                 <a href="{% url 'home' %}">Home</a>
-                <a href="{% url 'home' %}#categories">Categories</a>
-                <a href="mailto:info@harborline.com">Contact</a>
+
+                <a href="{% url 'home' %}#categories">
+                    Categories
+                </a>
+
+                <a href="{% url 'home' %}#about">
+                    About
+                </a>
+
+                <a href="mailto:info@harborline.com">
+                    Contact
+                </a>
+
             </div>
+
         </footer>
 
     </div>
 
+    <!-- MOBILE BOTTOM NAVIGATION -->
+
+    <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+
+        <a href="{% url 'home' %}"
+           class="mobile-nav-item {% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+
+            <i class="bi bi-house-door"></i>
+            <span>Home</span>
+
+        </a>
+
+        <a href="{% url 'home' %}#categories"
+           class="mobile-nav-item">
+
+            <i class="bi bi-grid"></i>
+            <span>Categories</span>
+
+        </a>
+
+        {% if user.is_authenticated %}
+
+            {% if user.account_profile.account_type == "BUYER" %}
+
+                <a href="{% url 'buyer_dashboard' %}"
+                   class="mobile-nav-item">
+
+                    <i class="bi bi-bookmark-heart"></i>
+                    <span>Saved</span>
+
+                </a>
+
+            {% else %}
+
+                <a href="{% url 'home' %}"
+                   class="mobile-nav-item">
+
+                    <i class="bi bi-bookmark-heart"></i>
+                    <span>Saved</span>
+
+                </a>
+
+            {% endif %}
+
+            {% if user.account_profile.account_type == "BUYER" %}
+
+                <a href="{% url 'buyer_dashboard' %}"
+                   class="mobile-nav-item">
+
+                    <i class="bi bi-person-circle"></i>
+                    <span>Account</span>
+
+                </a>
+
+            {% else %}
+
+                <a href="{% url 'home' %}"
+                   class="mobile-nav-item">
+
+                    <i class="bi bi-person-circle"></i>
+                    <span>Account</span>
+
+                </a>
+
+            {% endif %}
+
+        {% else %}
+
+            <a href="{% url 'login' %}"
+               class="mobile-nav-item">
+
+                <i class="bi bi-bookmark-heart"></i>
+                <span>Saved</span>
+
+            </a>
+
+            <a href="{% url 'login' %}"
+               class="mobile-nav-item">
+
+                <i class="bi bi-person-circle"></i>
+                <span>Account</span>
+
+            </a>
+
+        {% endif %}
+
+    </nav>
+
+    <!-- JAVASCRIPT -->
+
     <script>
         function toggleSidebar() {
-            document.getElementById('sidebar').classList.toggle('open');
-            document.getElementById('sidebarOverlay').classList.toggle('show');
+            const sidebar = document.getElementById("sidebar");
+            const overlay = document.getElementById("sidebarOverlay");
+            const menuToggle = document.getElementById("menuToggle");
+
+            sidebar.classList.toggle("open");
+            overlay.classList.toggle("show");
+
+            const isOpen = sidebar.classList.contains("open");
+
+            document.body.classList.toggle("sidebar-open", isOpen);
+
+            if (menuToggle) {
+                menuToggle.setAttribute("aria-expanded", isOpen);
+            }
         }
+
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "Escape") {
+                const sidebar = document.getElementById("sidebar");
+                const overlay = document.getElementById("sidebarOverlay");
+                const menuToggle = document.getElementById("menuToggle");
+
+                sidebar.classList.remove("open");
+                overlay.classList.remove("show");
+                document.body.classList.remove("sidebar-open");
+
+                if (menuToggle) {
+                    menuToggle.setAttribute("aria-expanded", "false");
+                }
+            }
+        });
+
+        document.querySelectorAll(".sidebar .nav-link").forEach(function(link) {
+            link.addEventListener("click", function() {
+                if (window.innerWidth <= 850) {
+                    document.getElementById("sidebar").classList.remove("open");
+                    document.getElementById("sidebarOverlay").classList.remove("show");
+                    document.body.classList.remove("sidebar-open");
+                }
+            });
+        });
     </script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     {% block extra_js %}{% endblock %}
+
 </body>
 </html>
