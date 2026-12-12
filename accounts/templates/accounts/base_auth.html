@@ -91,10 +91,35 @@
         }
 
         .form-control,
-        .form-select {
-            min-height: 48px;
-            border-radius: 8px;
-        }
+.form-select,
+.auth-card input:not([type="checkbox"]):not([type="radio"]),
+.auth-card select,
+.auth-card textarea {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 14px;
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+    background-color: #fff;
+    color: #243b53;
+    font-size: 15px;
+    outline: none;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.auth-card input:focus,
+.auth-card select:focus,
+.auth-card textarea:focus {
+    border-color: #102a43;
+    box-shadow: 0 0 0 3px rgba(16, 42, 67, .10);
+}
+
+.auth-card input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    min-height: auto;
+}
 
         .btn-account {
             background: var(--account-primary);
