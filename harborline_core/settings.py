@@ -134,8 +134,28 @@ CLOUDINARY_STORAGE = {
     "SECURE": True,
 }
 
-EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+# Brevo SMTP Email Configuration
 
+EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+
+EMAIL_HOST = "smtp-relay.brevo.com"
+
+EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "587"))
+
+EMAIL_USE_TLS = os.environ.get(
+    "EMAIL_USE_TLS", "True"
+).lower() == "true"
+
+EMAIL_HOST_USER = os.environ.get("BREVO_SMTP_LOGIN")
+
+EMAIL_HOST_PASSWORD = os.environ.get("BREVO_SMTP_KEY")
+
+DEFAULT_FROM_EMAIL = os.environ.get(
+    "DEFAULT_FROM_EMAIL",
+    "Harborline <santechglobal80@gmail.com>",
+)
+
+EMAIL_TIMEOUT = 20
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 if not DEBUG:
