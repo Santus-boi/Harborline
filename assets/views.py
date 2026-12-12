@@ -1,7 +1,8 @@
-from django.shortcuts import render, get_object_or_404
-from django.db.models import Q
 
-from .models import Asset, Category
+from django.shortcuts import render, get_object_or_404
+from django.db.models import Q, Prefetch
+
+from .models import Asset, AssetImage, Category
 
 
 def home(request):
@@ -62,13 +63,31 @@ def category_list(request, slug):
 
 
 def asset_detail(request, pk):
+    valid_gallery_images = (
+        AssetImage.objects
+        .exclude(image="")
+        .order_by("sort_order", "created_at")
+    )
+
     asset = get_object_or_404(
-        Asset.objects.select_related("category"),
+        Asset.objects
+        .select_related("category")
+        .prefetch_related(
+            Prefetch(
+                "images",
+                queryset=valid_gallery_images,
+            )
+        ),
         pk=pk,
     )
+
+    gallery_images = list(asset.images.all())
 
     return render(
         request,
         "asset_detail.html",
-        {"asset": asset},
+        {
+            "asset": asset,
+            "gallery_images": gallery_images,
+        },
     )
