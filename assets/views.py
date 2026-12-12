@@ -65,7 +65,8 @@ def category_list(request, slug):
 def asset_detail(request, pk):
     valid_gallery_images = (
         AssetImage.objects
-        .exclude(image="")
+        .filter(image__isnull=False)
+        .exclude(image__exact="")
         .order_by("sort_order", "created_at")
     )
 
@@ -81,7 +82,10 @@ def asset_detail(request, pk):
         pk=pk,
     )
 
-    gallery_images = list(asset.images.all())
+    gallery_images = [
+        image for image in asset.images.all()
+        if image.image and image.image.name
+    ]
 
     return render(
         request,
