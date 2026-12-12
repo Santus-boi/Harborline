@@ -8,10 +8,8 @@
 
     <title>{% block title %}Harborline Account{% endblock %}</title>
 
-    <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-        rel="stylesheet"
-    >
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 
     <style>
         :root {
@@ -111,6 +109,84 @@
             color: #fff;
         }
 
+        /* Password visibility */
+
+        .password-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        .password-wrapper input {
+            width: 100%;
+            padding-right: 52px !important;
+            min-height: 48px;
+            border-radius: 8px;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #718096;
+            font-size: 19px;
+            cursor: pointer;
+            padding: 5px;
+            z-index: 5;
+        }
+
+        .password-toggle:hover {
+            color: var(--account-primary);
+        }
+
+        /* Strength meter */
+
+        .password-strength {
+            margin-top: 10px;
+        }
+
+        .strength-bars {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 7px;
+        }
+
+        .strength-bar {
+            height: 5px;
+            flex: 1;
+            border-radius: 10px;
+            background: #e5eaf0;
+            transition: background .2s ease;
+        }
+
+        .strength-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #718096;
+        }
+
+        .strength-requirements {
+            margin-top: 10px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+        }
+
+        .strength-requirements span {
+            font-size: 12px;
+            color: #718096;
+        }
+
+        .strength-requirements .met {
+            color: #198754;
+        }
+
+        .strength-requirements i {
+            margin-right: 5px;
+        }
+
         @media (max-width: 576px) {
             .auth-main {
                 padding: 25px 12px;
@@ -131,38 +207,217 @@
 
 <body>
 
-    <header class="auth-header">
-        <div class="container d-flex align-items-center justify-content-between">
-            <a href="{% url 'home' %}" class="auth-brand">
-                HARBOR<span>LINE</span>
-            </a>
+<header class="auth-header">
+    <div class="container d-flex align-items-center justify-content-between">
+        <a href="{% url 'home' %}" class="auth-brand">
+            HARBOR<span>LINE</span>
+        </a>
 
-            <a href="{% url 'home' %}" class="auth-header-link">
-                Back to Marketplace
-            </a>
-        </div>
-    </header>
+        <a href="{% url 'home' %}" class="auth-header-link">
+            Back to Marketplace
+        </a>
+    </div>
+</header>
 
-    <main class="auth-main">
-        <div class="w-100">
-            {% block content %}{% endblock %}
-        </div>
-    </main>
+<main class="auth-main">
+    <div class="w-100">
+        {% block content %}{% endblock %}
+    </div>
+</main>
 
-    <footer class="auth-footer">
-        <div>
-            © {% now "Y" %} Harborline. All rights reserved.
-        </div>
+<footer class="auth-footer">
+    <div>
+        © {% now "Y" %} Harborline. All rights reserved.
+    </div>
 
-        <div class="mt-2">
-            <a href="{% url 'home' %}">Marketplace</a>
-            <a href="{% url 'login' %}">Sign In</a>
-        </div>
-    </footer>
+    <div class="mt-2">
+        <a href="{% url 'home' %}">Marketplace</a>
+        <a href="{% url 'login' %}">Sign In</a>
+    </div>
+</footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-    {% block extra_js %}{% endblock %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const passwordInputs = document.querySelectorAll(
+        'input[type="password"]'
+    );
+
+    passwordInputs.forEach(function (input) {
+
+        input.classList.add("form-control");
+
+        const wrapper = document.createElement("div");
+        wrapper.className = "password-wrapper";
+
+        input.parentNode.insertBefore(wrapper, input);
+        wrapper.appendChild(input);
+
+        const toggle = document.createElement("button");
+        toggle.type = "button";
+        toggle.className = "password-toggle";
+        toggle.setAttribute("aria-label", "Show password");
+        toggle.innerHTML = '<i class="bi bi-eye"></i>';
+
+        wrapper.appendChild(toggle);
+
+        toggle.addEventListener("click", function () {
+
+            const showing = input.type === "text";
+
+            input.type = showing ? "password" : "text";
+
+            toggle.innerHTML = showing
+                ? '<i class="bi bi-eye"></i>'
+                : '<i class="bi bi-eye-slash"></i>';
+
+            toggle.setAttribute(
+                "aria-label",
+                showing ? "Show password" : "Hide password"
+            );
+        });
+
+    });
+
+
+    // Password strength indicator
+    // Applies to registration and password reset fields.
+
+    const strengthInput = document.getElementById("id_password1")
+        || document.getElementById("id_new_password1");
+
+    if (strengthInput) {
+
+        const container = document.createElement("div");
+        container.className = "password-strength";
+
+        container.innerHTML = `
+            <div class="strength-bars">
+                <div class="strength-bar"></div>
+                <div class="strength-bar"></div>
+                <div class="strength-bar"></div>
+                <div class="strength-bar"></div>
+                <div class="strength-bar"></div>
+            </div>
+
+            <div class="strength-label">
+                Password strength: Not entered
+            </div>
+
+            <div class="strength-requirements">
+                <span data-rule="length">
+                    <i class="bi bi-circle"></i> 8+ characters
+                </span>
+
+                <span data-rule="lower">
+                    <i class="bi bi-circle"></i> Lowercase letter
+                </span>
+
+                <span data-rule="upper">
+                    <i class="bi bi-circle"></i> Uppercase letter
+                </span>
+
+                <span data-rule="number">
+                    <i class="bi bi-circle"></i> Number
+                </span>
+
+                <span data-rule="symbol">
+                    <i class="bi bi-circle"></i> Special character
+                </span>
+            </div>
+        `;
+
+        strengthInput.closest(".mb-3, .mb-4").appendChild(container);
+
+        const bars = container.querySelectorAll(".strength-bar");
+        const label = container.querySelector(".strength-label");
+
+        const rules = {
+            length: value => value.length >= 8,
+            lower: value => /[a-z]/.test(value),
+            upper: value => /[A-Z]/.test(value),
+            number: value => /[0-9]/.test(value),
+            symbol: value => /[^A-Za-z0-9]/.test(value)
+        };
+
+        const strengthNames = [
+            "",
+            "Very Weak",
+            "Weak",
+            "Fair",
+            "Good",
+            "Strong"
+        ];
+
+        const strengthColors = [
+            "#e5eaf0",
+            "#dc3545",
+            "#fd7e14",
+            "#ffc107",
+            "#0d6efd",
+            "#198754"
+        ];
+
+        function updateStrength() {
+
+            const value = strengthInput.value;
+            let score = 0;
+
+            Object.keys(rules).forEach(function (rule) {
+
+                const passed = rules[rule](value);
+                const element = container.querySelector(
+                    '[data-rule="' + rule + '"]'
+                );
+
+                if (passed) {
+                    score++;
+
+                    element.classList.add("met");
+                    element.innerHTML =
+                        '<i class="bi bi-check-circle-fill"></i> ' +
+                        element.textContent.trim();
+                } else {
+                    element.classList.remove("met");
+
+                    const originalLabels = {
+                        length: "8+ characters",
+                        lower: "Lowercase letter",
+                        upper: "Uppercase letter",
+                        number: "Number",
+                        symbol: "Special character"
+                    };
+
+                    element.innerHTML =
+                        '<i class="bi bi-circle"></i> ' +
+                        originalLabels[rule];
+                }
+            });
+
+            bars.forEach(function (bar, index) {
+                bar.style.background = index < score
+                    ? strengthColors[score]
+                    : "#e5eaf0";
+            });
+
+            label.textContent = value.length === 0
+                ? "Password strength: Not entered"
+                : "Password strength: " + strengthNames[score];
+
+            label.style.color = strengthColors[score];
+        }
+
+        strengthInput.addEventListener("input", updateStrength);
+
+        updateStrength();
+    }
+
+});
+</script>
+
+{% block extra_js %}{% endblock %}
 
 </body>
 </html>
