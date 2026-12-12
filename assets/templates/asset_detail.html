@@ -6,7 +6,7 @@
 {% block extra_css %}
 <style>
     .page-wrap {
-        max-width: 1150px;
+        max-width: 1250px;
         margin: auto;
     }
 
@@ -16,25 +16,34 @@
         border-radius: 16px;
     }
 
+    .listing-heading {
+        color: #172033;
+        overflow-wrap: anywhere;
+    }
+
+    /* MAIN IMAGE */
+
     .main-gallery-image {
+        display: block;
         width: 100%;
-        height: 440px;
-        object-fit: cover;
+        height: 480px;
+        object-fit: contain;
+        background: #111;
         border-radius: 12px;
-        background: #e9edf2;
         cursor: zoom-in;
     }
 
     .gallery-thumbnails {
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(auto-fill, minmax(85px, 1fr));
         gap: 10px;
-        margin-top: 12px;
+        margin-top: 14px;
     }
 
     .gallery-thumbnail {
+        display: block;
         width: 100%;
-        height: 90px;
+        height: 85px;
         object-fit: cover;
         border-radius: 9px;
         cursor: pointer;
@@ -46,6 +55,15 @@
     .gallery-thumbnail.active {
         border-color: #1456c0;
     }
+
+    .no-image {
+        width: 100%;
+        height: 350px;
+        background: #eef1f5;
+        border-radius: 12px;
+    }
+
+    /* PRICE AND DETAILS */
 
     .price {
         color: #1456c0;
@@ -65,21 +83,21 @@
         overflow-wrap: anywhere;
     }
 
-    .listing-heading {
-        color: #172033;
-    }
-
-    /* FULL SCREEN IMAGE VIEWER */
+    /* FULLSCREEN IMAGE VIEWER */
 
     .image-lightbox {
         display: none;
         position: fixed;
         inset: 0;
-        z-index: 99999;
-        background: rgba(0, 0, 0, .96);
+        z-index: 999999;
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+        background: #000;
         align-items: center;
         justify-content: center;
-        padding: 55px 65px;
+        overflow: hidden;
+        padding: 0;
     }
 
     .image-lightbox.active {
@@ -87,43 +105,38 @@
     }
 
     .lightbox-image {
-        max-width: 100%;
-        max-height: 100%;
-        width: auto;
-        height: auto;
+        display: block;
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+        max-width: 100vw;
+        max-height: 100vh;
+        max-height: 100dvh;
         object-fit: contain;
-        border-radius: 5px;
+        border-radius: 0;
+        user-select: none;
+        -webkit-user-drag: none;
     }
+
+    /* VIEWER CONTROLS */
 
     .lightbox-close,
     .lightbox-prev,
     .lightbox-next {
         position: absolute;
-        border: 0;
-        color: white;
-        background: rgba(255,255,255,.15);
-        border-radius: 50%;
-        width: 48px;
-        height: 48px;
-        font-size: 25px;
+        z-index: 5;
         display: flex;
         align-items: center;
         justify-content: center;
+        width: 48px;
+        height: 48px;
+        border: 0;
+        border-radius: 50%;
+        color: #fff;
+        background: rgba(35, 35, 35, .75);
+        font-size: 25px;
         cursor: pointer;
-        z-index: 2;
-    }
-
-    .lightbox-close {
-        top: 18px;
-        right: 20px;
-    }
-
-    .lightbox-prev {
-        left: 15px;
-    }
-
-    .lightbox-next {
-        right: 15px;
+        transition: background .2s ease;
     }
 
     .lightbox-close:hover,
@@ -132,58 +145,90 @@
         background: #1456c0;
     }
 
-    .lightbox-counter {
-        position: absolute;
-        bottom: 18px;
-        left: 50%;
-        transform: translateX(-50%);
-        color: white;
-        font-size: 14px;
-        background: rgba(255,255,255,.15);
-        padding: 6px 14px;
-        border-radius: 20px;
+    .lightbox-close {
+        top: 18px;
+        right: 18px;
     }
 
-    @media (max-width: 576px) {
+    .lightbox-prev {
+        left: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    .lightbox-next {
+        right: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    .lightbox-counter {
+        position: absolute;
+        z-index: 5;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        color: #fff;
+        background: rgba(35, 35, 35, .75);
+        padding: 7px 16px;
+        border-radius: 30px;
+        font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
         .main-gallery-image {
-            height: 260px;
+            height: 330px;
         }
 
         .gallery-thumbnails {
-            grid-template-columns: repeat(4, 1fr);
-            gap: 6px;
+            grid-template-columns: repeat(auto-fill, minmax(65px, 1fr));
+            gap: 7px;
         }
 
         .gallery-thumbnail {
             height: 65px;
         }
+    }
 
-        .image-lightbox {
-            padding: 50px 45px;
-        }
-
-        .lightbox-prev {
-            left: 5px;
-        }
-
-        .lightbox-next {
-            right: 5px;
+    @media (max-width: 576px) {
+        .main-gallery-image {
+            height: 280px;
         }
 
         .lightbox-close,
         .lightbox-prev,
         .lightbox-next {
-            width: 38px;
-            height: 38px;
+            width: 42px;
+            height: 42px;
             font-size: 20px;
+        }
+
+        .lightbox-close {
+            top: 12px;
+            right: 12px;
+        }
+
+        .lightbox-prev {
+            left: 10px;
+        }
+
+        .lightbox-next {
+            right: 10px;
+        }
+
+        .lightbox-counter {
+            bottom: 14px;
         }
     }
 </style>
 {% endblock %}
 
+
 {% block content %}
 
 <main class="container-fluid page-wrap py-4 py-md-5">
+
+    <!-- LISTING HEADER -->
 
     <div class="mb-4">
 
@@ -193,7 +238,8 @@
             Back to {{ asset.category.get_name_display }}
         </a>
 
-        <div>
+        <div class="d-flex flex-wrap gap-2">
+
             <span class="badge bg-primary">
                 {{ asset.category.get_name_display }}
             </span>
@@ -208,6 +254,7 @@
                 {% endif %}">
                 {{ asset.get_status_display }}
             </span>
+
         </div>
 
         <h1 class="fw-bold listing-heading mt-3 mb-2">
@@ -221,7 +268,10 @@
 
     </div>
 
+
     <div class="row g-4">
+
+        <!-- LEFT COLUMN -->
 
         <div class="col-lg-7">
 
@@ -229,60 +279,75 @@
 
             <div class="panel p-2 p-md-3">
 
-                <div>
+                {% if asset.main_image or gallery_images %}
+
                     {% if asset.main_image %}
+
                         <img
                             id="mainGalleryImage"
                             src="{{ asset.main_image.url }}"
-                            class="main-gallery-image"
-                            alt="{{ asset.title }}"
-                            onclick="openLightbox()"
-                        >
-
-                    {% elif asset.images.all %}
-                        <img
-                            id="mainGalleryImage"
-                            src="{{ asset.images.all.0.image.url }}"
                             class="main-gallery-image"
                             alt="{{ asset.title }}"
                             onclick="openLightbox()"
                         >
 
                     {% else %}
-                        <div class="main-gallery-image d-flex align-items-center justify-content-center">
-                            <div class="text-center text-secondary">
-                                <i class="bi bi-image fs-1"></i>
-                                <p class="mb-0 mt-2">No image available</p>
-                            </div>
+
+                        <img
+                            id="mainGalleryImage"
+                            src="{{ gallery_images.0.image.url }}"
+                            class="main-gallery-image"
+                            alt="{{ gallery_images.0.alt_text|default:asset.title }}"
+                            onclick="openLightbox()"
+                        >
+
+                    {% endif %}
+
+                    <!-- ONLY REAL UPLOADED IMAGES -->
+
+                    <div class="gallery-thumbnails">
+
+                        {% if asset.main_image %}
+
+                            <img
+                                src="{{ asset.main_image.url }}"
+                                class="gallery-thumbnail active"
+                                alt="{{ asset.title }}"
+                                onclick="changeGalleryImage(this)"
+                            >
+
+                        {% endif %}
+
+                        {% for gallery_image in gallery_images %}
+
+                            {% if gallery_image.image %}
+
+                                <img
+                                    src="{{ gallery_image.image.url }}"
+                                    class="gallery-thumbnail {% if not asset.main_image and forloop.first %}active{% endif %}"
+                                    alt="{{ gallery_image.alt_text|default:asset.title }}"
+                                    onclick="changeGalleryImage(this)"
+                                >
+
+                            {% endif %}
+
+                        {% endfor %}
+
+                    </div>
+
+                {% else %}
+
+                    <div class="no-image d-flex align-items-center justify-content-center">
+                        <div class="text-center text-secondary">
+                            <i class="bi bi-image fs-1"></i>
+                            <p class="mb-0 mt-2">No image available</p>
                         </div>
-                    {% endif %}
-                </div>
+                    </div>
 
-                <!-- THUMBNAILS -->
-
-                <div class="gallery-thumbnails">
-
-                    {% if asset.main_image %}
-                        <img
-                            src="{{ asset.main_image.url }}"
-                            class="gallery-thumbnail active"
-                            alt="{{ asset.title }}"
-                            onclick="changeGalleryImage(this)"
-                        >
-                    {% endif %}
-
-                    {% for gallery_image in asset.images.all %}
-                        <img
-                            src="{{ gallery_image.image.url }}"
-                            class="gallery-thumbnail"
-                            alt="{{ gallery_image.alt_text|default:asset.title }}"
-                            onclick="changeGalleryImage(this)"
-                        >
-                    {% endfor %}
-
-                </div>
+                {% endif %}
 
             </div>
+
 
             <!-- DESCRIPTION -->
 
@@ -291,22 +356,29 @@
                 <h4 class="fw-bold mb-3">Description</h4>
 
                 {% if asset.description %}
+
                     <p class="mb-0" style="white-space: pre-line;">
                         {{ asset.description }}
                     </p>
+
                 {% else %}
+
                     <p class="text-muted mb-0">
                         No description has been provided for this listing.
                     </p>
+
                 {% endif %}
 
             </section>
 
         </div>
 
+
+        <!-- RIGHT COLUMN -->
+
         <aside class="col-lg-5">
 
-            <!-- PRICE AND DETAILS -->
+            <!-- PRICE AND LISTING INFORMATION -->
 
             <div class="panel p-4">
 
@@ -318,7 +390,9 @@
 
                 <hr>
 
-                <h5 class="fw-bold mb-3">Listing information</h5>
+                <h5 class="fw-bold mb-3">
+                    Listing information
+                </h5>
 
                 <div class="row g-3">
 
@@ -376,7 +450,9 @@
                     {% if asset.square_feet %}
                     <div class="col-6">
                         <div class="detail-label">Area</div>
-                        <div class="detail-value">{{ asset.square_feet }} sq ft</div>
+                        <div class="detail-value">
+                            {{ asset.square_feet }} sq ft
+                        </div>
                     </div>
                     {% endif %}
 
@@ -402,6 +478,13 @@
                     {% endif %}
 
                     <div class="col-12">
+                        <div class="detail-label">Location</div>
+                        <div class="detail-value">
+                            {{ asset.location_city }}, {{ asset.location_country }}
+                        </div>
+                    </div>
+
+                    <div class="col-12">
                         <div class="detail-label">Listed</div>
                         <div class="detail-value">
                             {{ asset.created_at|date:"M d, Y" }}
@@ -412,7 +495,8 @@
 
             </div>
 
-            <!-- ENQUIRIES -->
+
+            <!-- ENQUIRY SECTION -->
 
             <div class="panel p-4 mt-3">
 
@@ -433,7 +517,8 @@
 
     </div>
 
-    <!-- FULL SCREEN IMAGE VIEWER -->
+
+    <!-- FULLSCREEN IMAGE VIEWER -->
 
     <div class="image-lightbox" id="imageLightbox">
 
@@ -476,6 +561,7 @@
 
 {% endblock %}
 
+
 {% block extra_js %}
 <script>
     let currentImageIndex = 0;
@@ -485,6 +571,7 @@
             document.querySelectorAll(".gallery-thumbnail")
         );
     }
+
 
     function changeGalleryImage(thumbnail) {
         const mainImage = document.getElementById("mainGalleryImage");
@@ -500,6 +587,7 @@
 
         thumbnail.classList.add("active");
     }
+
 
     function openLightbox() {
         const images = getGalleryImages();
@@ -523,17 +611,21 @@
         document.body.style.overflow = "hidden";
     }
 
+
     function showLightboxImage() {
         const images = getGalleryImages();
 
         if (!images.length) return;
 
-        document.getElementById("lightboxImage").src =
-            images[currentImageIndex].src;
+        const lightboxImage = document.getElementById("lightboxImage");
+
+        lightboxImage.src = images[currentImageIndex].src;
+        lightboxImage.alt = images[currentImageIndex].alt;
 
         document.getElementById("lightboxCounter").textContent =
             (currentImageIndex + 1) + " / " + images.length;
     }
+
 
     function nextImage() {
         const images = getGalleryImages();
@@ -546,6 +638,7 @@
         showLightboxImage();
     }
 
+
     function previousImage() {
         const images = getGalleryImages();
 
@@ -557,13 +650,15 @@
         showLightboxImage();
     }
 
+
     function closeLightbox() {
         document.getElementById("imageLightbox").classList.remove("active");
 
         document.body.style.overflow = "";
     }
 
-    // KEYBOARD NAVIGATION
+
+    // KEYBOARD CONTROLS
 
     document.addEventListener("keydown", function(event) {
         const viewer = document.getElementById("imageLightbox");
@@ -583,7 +678,8 @@
         }
     });
 
-    // CLOSE WHEN CLICKING THE DARK BACKGROUND
+
+    // CLOSE WHEN CLICKING OUTSIDE THE IMAGE
 
     document.getElementById("imageLightbox").addEventListener(
         "click",
@@ -592,6 +688,38 @@
                 closeLightbox();
             }
         }
+    );
+
+
+    // MOBILE SWIPE SUPPORT
+
+    let touchStartX = 0;
+
+    document.getElementById("imageLightbox").addEventListener(
+        "touchstart",
+        function(event) {
+            touchStartX = event.changedTouches[0].screenX;
+        },
+        { passive: true }
+    );
+
+    document.getElementById("imageLightbox").addEventListener(
+        "touchend",
+        function(event) {
+            if (!this.classList.contains("active")) return;
+
+            const touchEndX = event.changedTouches[0].screenX;
+            const difference = touchEndX - touchStartX;
+
+            if (Math.abs(difference) < 50) return;
+
+            if (difference < 0) {
+                nextImage();
+            } else {
+                previousImage();
+            }
+        },
+        { passive: true }
     );
 </script>
 {% endblock %}
