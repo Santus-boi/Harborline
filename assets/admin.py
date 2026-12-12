@@ -1,6 +1,13 @@
 
 from django.contrib import admin
-from .models import Category, Asset
+from .models import Category, Asset, AssetImage
+
+
+class AssetImageInline(admin.TabularInline):
+    model = AssetImage
+    extra = 3
+    fields = ("image", "alt_text", "sort_order")
+    ordering = ("sort_order",)
 
 
 @admin.register(Category)
@@ -45,6 +52,8 @@ class AssetAdmin(admin.ModelAdmin):
     readonly_fields = ("created_at",)
     ordering = ("-created_at",)
     list_per_page = 25
+
+    inlines = [AssetImageInline]
 
     fieldsets = (
         (
