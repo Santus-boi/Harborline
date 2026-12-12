@@ -83,7 +83,8 @@ def asset_detail(request, pk):
     )
 
     gallery_images = [
-        image for image in asset.images.all()
+        image
+        for image in asset.images.all()
         if image.image and image.image.name
     ]
 
