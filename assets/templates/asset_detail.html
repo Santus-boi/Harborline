@@ -116,19 +116,18 @@
     /* Display the complete image without cropping */
 
     .lightbox-image {
-        position: absolute;
-        inset: 0;
-        display: block;
-        width: 100% !important;
-        height: 100% !important;
-        max-width: 100% !important;
-        max-height: 100% !important;
-        object-fit: contain !important;
-        object-position: center;
-        border-radius: 0 !important;
-        user-select: none;
-        -webkit-user-drag: none;
-    }
+    position: absolute;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: cover !important;
+    object-position: center;
+    border-radius: 0 !important;
+    user-select: none;
+    -webkit-user-drag: none;
+}
 
     /* VIEWER BUTTONS */
 
