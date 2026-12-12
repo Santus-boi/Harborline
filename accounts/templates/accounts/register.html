@@ -1,1 +1,96 @@
  
+{% extends "base.html" %}
+
+{% block title %}Create Account | Harborline{% endblock %}
+
+{% block content %}
+<div class="container py-4" style="max-width:650px;">
+    <div class="bg-white rounded-4 shadow-sm p-4 p-md-5">
+
+        <div class="text-center mb-4">
+            <h2 class="fw-bold">Join Harborline</h2>
+            <p class="text-muted">
+                Create your account to access the global marketplace.
+            </p>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags|default:'info' }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="alert alert-danger">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <div class="mb-3">
+                <label class="form-label">Account type</label>
+                {{ form.account_type }}
+                {{ form.account_type.errors }}
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">First name</label>
+                    {{ form.first_name }}
+                    {{ form.first_name.errors }}
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Last name</label>
+                    {{ form.last_name }}
+                    {{ form.last_name.errors }}
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Username</label>
+                {{ form.username }}
+                {{ form.username.errors }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Email address</label>
+                {{ form.email }}
+                {{ form.email.errors }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Phone number</label>
+                {{ form.phone }}
+                {{ form.phone.errors }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Password</label>
+                {{ form.password1 }}
+                {{ form.password1.errors }}
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">Confirm password</label>
+                {{ form.password2 }}
+                {{ form.password2.errors }}
+            </div>
+
+            <button class="btn btn-dark w-100 py-3" type="submit">
+                Create Account
+            </button>
+        </form>
+
+        <p class="text-center mt-4 mb-0">
+            Already registered?
+            <a href="{% url 'login' %}">Log in</a>
+        </p>
+
+    </div>
+</div>
+{% endblock %}
