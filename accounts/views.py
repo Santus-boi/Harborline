@@ -90,11 +90,11 @@ def register(request):
                 {"form": form},
             )
 
-        messages.success(
-            request,
-            "Account created. Check your email to verify your account."
-        )
-        return redirect("login")
+        return render(
+    request,
+    "accounts/check_email.html",
+    {"email": user.email},
+)
 
     return render(request, "accounts/register.html", {"form": form})
 
