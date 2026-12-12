@@ -43,8 +43,8 @@ INSTALLED_APPS = [
     "cloudinary_storage",
     "cloudinary",
     "assets",
+    "accounts",
 ]
-
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
