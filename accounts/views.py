@@ -1,4 +1,6 @@
- 
+import logging
+
+logger = logging.getLogger(__name__)
 from django.shortcuts import render, redirect
 from django.contrib import messages
 from django.contrib.auth import login, logout
@@ -79,7 +81,12 @@ def register(request):
                 fail_silently=False,
             )
         except Exception:
-            user.delete()
+    logger.exception(
+        "Harborline verification email failed for %s",
+        user.email
+    )
+
+    user.delete()
             messages.error(
                 request,
                 "We could not send your verification email. Please try again."
