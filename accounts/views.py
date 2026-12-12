@@ -1,6 +1,6 @@
+
 import logging
 
-logger = logging.getLogger(__name__)
 from django.shortcuts import render, redirect
 from django.contrib import messages
 from django.contrib.auth import login, logout
@@ -20,6 +20,9 @@ from .forms import RegistrationForm, RoleLoginForm
 from .models import AccountProfile
 
 
+logger = logging.getLogger(__name__)
+
+
 def register(request):
     if request.user.is_authenticated:
         return redirect("home")
@@ -35,7 +38,11 @@ def register(request):
             form.add_error("password1", error)
 
         if form.errors:
-            return render(request, "accounts/register.html", {"form": form})
+            return render(
+                request,
+                "accounts/register.html",
+                {"form": form},
+            )
 
         with transaction.atomic():
             user = User.objects.create_user(
@@ -59,7 +66,10 @@ def register(request):
         verification_url = request.build_absolute_uri(
             reverse(
                 "verify_email",
-                kwargs={"uidb64": uid, "token": token},
+                kwargs={
+                    "uidb64": uid,
+                    "token": token,
+                },
             )
         )
 
@@ -68,9 +78,11 @@ def register(request):
                 subject="Verify your Harborline account",
                 message=(
                     f"Hello {user.first_name},\n\n"
-                    "Please verify your Harborline account by opening this link:\n\n"
+                    "Please verify your Harborline account "
+                    "by opening this link:\n\n"
                     f"{verification_url}\n\n"
-                    "If you did not create this account, ignore this email."
+                    "If you did not create this account, "
+                    "ignore this email."
                 ),
                 from_email=getattr(
                     settings,
@@ -80,17 +92,20 @@ def register(request):
                 recipient_list=[user.email],
                 fail_silently=False,
             )
-        except Exception:
-    logger.exception(
-        "Harborline verification email failed for %s",
-        user.email
-    )
 
-    user.delete()
+        except Exception:
+            logger.exception(
+                "Harborline verification email failed for %s",
+                user.email,
+            )
+
+            user.delete()
+
             messages.error(
                 request,
-                "We could not send your verification email. Please try again."
+                "We could not send your verification email. Please try again.",
             )
+
             return render(
                 request,
                 "accounts/register.html",
@@ -98,27 +113,43 @@ def register(request):
             )
 
         return render(
-    request,
-    "accounts/check_email.html",
-    {"email": user.email},
-)
+            request,
+            "accounts/check_email.html",
+            {"email": user.email},
+        )
 
-    return render(request, "accounts/register.html", {"form": form})
+    return render(
+        request,
+        "accounts/register.html",
+        {"form": form},
+    )
 
 
 def verify_email(request, uidb64, token):
     try:
         uid = force_str(urlsafe_base64_decode(uidb64))
         user = User.objects.get(pk=uid)
-    except (TypeError, ValueError, OverflowError, User.DoesNotExist):
+
+    except (
+        TypeError,
+        ValueError,
+        OverflowError,
+        User.DoesNotExist,
+    ):
         user = None
 
     if user is None:
-        messages.error(request, "This verification link is invalid.")
+        messages.error(
+            request,
+            "This verification link is invalid.",
+        )
         return redirect("register")
 
     if user.is_active:
-        messages.info(request, "Your email is already verified.")
+        messages.info(
+            request,
+            "Your email is already verified.",
+        )
         return redirect("login")
 
     if default_token_generator.check_token(user, token):
@@ -127,14 +158,16 @@ def verify_email(request, uidb64, token):
 
         messages.success(
             request,
-            "Your email has been verified. You can now log in."
+            "Your email has been verified. You can now log in.",
         )
+
         return redirect("login")
 
     messages.error(
         request,
-        "This verification link is invalid or has expired."
+        "This verification link is invalid or has expired.",
     )
+
     return redirect("register")
 
 
@@ -159,8 +192,9 @@ def user_login(request):
         if profile.account_type != selected_role:
             messages.error(
                 request,
-                "The selected account type does not match this account."
+                "The selected account type does not match this account.",
             )
+
             return render(
                 request,
                 "accounts/login.html",
@@ -168,16 +202,29 @@ def user_login(request):
             )
 
         login(request, user)
-        messages.success(request, "Welcome back to Harborline.")
 
-        # Temporary destination until the buyer and seller dashboards exist.
+        messages.success(
+            request,
+            "Welcome back to Harborline.",
+        )
+
+        # Temporary destination until buyer and seller dashboards exist.
         return redirect("home")
 
-    return render(request, "accounts/login.html", {"form": form})
+    return render(
+        request,
+        "accounts/login.html",
+        {"form": form},
+    )
 
 
 @require_POST
 def user_logout(request):
     logout(request)
-    messages.success(request, "You have been logged out.")
+
+    messages.success(
+        request,
+        "You have been logged out.",
+    )
+
     return redirect("home")
