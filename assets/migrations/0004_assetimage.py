@@ -5,9 +5,9 @@ import django.db.models.deletion
 
 class Migration(migrations.Migration):
 
-   dependencies = [
-    ("assets", "0003_seed_marketplace_categories"),
-]
+    dependencies = [
+        ("assets", "0003_seed_marketplace_categories"),
+    ]
 
     operations = [
         migrations.CreateModel(
